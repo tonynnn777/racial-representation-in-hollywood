@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?><sqlb_project><db path="hollywood_representation.db" readonly="0" foreign_keys="1" case_sensitive_like="0" temp_store="0" wal_autocheckpoint="1000" synchronous="2"/><attached/><window><main_tabs open="structure browser pragmas query" current="3"/></window><tab_structure><column_width id="0" width="300"/><column_width id="1" width="0"/><column_width id="2" width="100"/><column_width id="3" width="6048"/><column_width id="4" width="0"/><expanded_item id="0" parent="1"/><expanded_item id="2" parent="0"/><expanded_item id="1" parent="1"/><expanded_item id="2" parent="1"/><expanded_item id="3" parent="1"/></tab_structure><tab_browse><table title="lead_ethnicity" custom_title="0" dock_id="1" table="4,14:mainlead_ethnicity"/><dock_state state="000000ff00000000fd00000001000000020000033b000002a6fc0100000001fb000000160064006f0063006b00420072006f007700730065003101000000000000033b0000013300ffffff000002580000000000000004000000040000000800000008fc00000000"/><default_encoding codec=""/><browse_table_settings><table schema="main" name="lead_ethnicity" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_" freeze_columns="0"><sort/><column_widths><column index="1" value="202"/><column index="2" value="62"/><column index="3" value="124"/><column index="4" value="163"/></column_widths><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table></browse_table_settings></tab_browse><tab_sql><sql name="SQL 1*">SELECT
+    AVG(&quot;lead white&quot;)          AS avg_white,
+    AVG(&quot;lead black&quot;)          AS avg_black,
+    AVG(&quot;lead hispanic_latino&quot;) AS avg_hispanic_latino,
+    AVG(&quot;lead east_asian&quot;)     AS avg_east_asian,
+    AVG(&quot;lead south_asian&quot;)    AS avg_south_asian
+FROM top50_movies
+WHERE year BETWEEN 2010 AND 2022
+  AND &quot;box office rank (excl. animation/doc)&quot; &lt; 20;
+  
+  
+SELECT
+    year,
+    AVG(&quot;lead white&quot;)          AS avg_white,
+    AVG(&quot;lead black&quot;)          AS avg_black,
+    AVG(&quot;lead hispanic_latino&quot;) AS avg_hispanic_latino,
+    AVG(&quot;lead east_asian&quot;)     AS avg_east_asian,
+    AVG(&quot;lead south_asian&quot;)    AS avg_south_asian
+FROM top50_movies
+WHERE year BETWEEN 2010 AND 2022
+  AND &quot;box office rank (excl. animation/doc)&quot; &lt; 20
+GROUP BY year
+ORDER BY year;
+
+
+SELECT
+    CASE WHEN year &lt;= 2015 THEN '2010-2015' ELSE '2016-2022' END AS period,
+    AVG(&quot;lead white&quot;)          AS avg_white,
+    AVG(&quot;lead black&quot;)          AS avg_black,
+    AVG(&quot;lead hispanic_latino&quot;) AS avg_hispanic_latino,
+    AVG(&quot;lead east_asian&quot;)     AS avg_east_asian,
+    AVG(&quot;lead south_asian&quot;)    AS avg_south_asian
+FROM top50_movies
+WHERE year BETWEEN 2010 AND 2022
+  AND &quot;box office rank (excl. animation/doc)&quot; &lt; 20
+GROUP BY period
+ORDER BY period;</sql><current_tab id="0"/></tab_sql></sqlb_project>
